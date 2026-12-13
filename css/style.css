@@ -1,0 +1,361 @@
+/* EMERALD GREEN - BUKU TAMU KAMPUS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND ANIMASI */
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #ffffff;
+
+    background: linear-gradient(-45deg,
+            #021710,
+            #064e3b,
+            #065f46,
+            #022c22);
+
+    background-size: 400% 400%;
+    animation: backgroundMove 10s ease infinite;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes backgroundMove {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* EFEK CAHAYA HIJAU */
+
+.orb {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.45;
+    pointer-events: none;
+
+    animation: floating 7s ease-in-out infinite;
+}
+
+.orb-one {
+    top: -80px;
+    left: -50px;
+    background: #10b981;
+}
+
+.orb-two {
+    bottom: -80px;
+    right: -50px;
+    background: #047857;
+    animation-delay: -3s;
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-40px);
+    }
+}
+
+/* CONTAINER GLASSMORPHISM */
+
+.container,
+main {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    position: relative;
+    z-index: 1;
+
+    background: rgba(6, 78, 59, 0.45);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 26px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 45px rgba(16, 185, 129, 0.25);
+
+    animation: entrance 0.9s ease both;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #10b981, #047857);
+
+    border-radius: 19px;
+    box-shadow: 0 0 30px #10b98180;
+    animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px #10b98160;
+    }
+
+    50% {
+        box-shadow: 0 0 45px #34d399aa;
+    }
+}
+
+.subtitle {
+    color: #6ee7b7;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-size: 30px;
+    color: white;
+    margin: 12px 0;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
+.header p,
+main>p {
+    color: #a7f3d0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* FORMULIR */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d1fae5;
+}
+
+/* INPUT HIJAU GELAP */
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 15px;
+
+    background: #052e26;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 12px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #86b5a5;
+}
+
+/* EFEK INPUT KETIKA DIKLIK */
+
+input:focus,
+textarea:focus {
+    background: #064e3b;
+    border-color: #34d399;
+
+    box-shadow:
+        0 0 0 4px #10b98130,
+        0 0 20px #10b98120;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.counter {
+    text-align: right;
+    margin-top: 8px;
+    color: #6ee7b7;
+    font-size: 11px;
+}
+
+/* TOMBOL KIRIM */
+
+button,
+input[type="submit"] {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #10b981, #047857);
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 6px 25px #10b98160;
+
+    transition: 0.3s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px #10b98190;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ANIMASI KILAUAN TOMBOL */
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+
+    transform: skewX(-25deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    50%,
+    100% {
+        left: 150%;
+    }
+}
+
+/* FOOTER */
+
+.info {
+    margin-top: 22px;
+    text-align: center;
+    color: #a7f3d0;
+    font-size: 11px;
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 24px;
+    text-align: center;
+
+    color: #6ee7b7;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+
+    .container,
+    main {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+/* AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
